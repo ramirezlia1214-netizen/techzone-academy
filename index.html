@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>TechZone Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Syne:wght@400;600;800&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg: #0a0e1a;
+      --surface: #111827;
+      --card: #1a2236;
+      --accent: #00d4ff;
+      --accent2: #7c3aed;
+      --text: #e2e8f0;
+      --muted: #94a3b8;
+      --border: #1e3a5f;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Syne', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* NAV */
+    nav {
+      position: fixed; top: 0; width: 100%; z-index: 100;
+      background: rgba(10,14,26,0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 1rem 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+    }
+    .logo {
+      font-family: 'Space Mono', monospace;
+      font-size: 1.1rem; font-weight: 700;
+      color: var(--accent);
+      letter-spacing: 0.05em;
+    }
+    .logo span { color: var(--text); }
+    nav ul { list-style: none; display: flex; gap: 2rem; }
+    nav ul a {
+      color: var(--muted); text-decoration: none; font-size: 0.9rem;
+      font-weight: 600; letter-spacing: 0.05em; text-transform: uppercase;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--accent); }
+
+    /* HERO */
+    #inicio {
+      min-height: 100vh;
+      display: flex; align-items: center; justify-content: center;
+      position: relative; overflow: hidden;
+      padding: 6rem 2rem 4rem;
+    }
+    .grid-bg {
+      position: absolute; inset: 0;
+      background-image:
+        linear-gradient(rgba(0,212,255,0.04) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,212,255,0.04) 1px, transparent 1px);
+      background-size: 40px 40px;
+    }
+    .glow {
+      position: absolute; top: 20%; left: 50%; transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(124,58,237,0.2) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .hero-content { position: relative; text-align: center; max-width: 800px; }
+    .tag {
+      display: inline-block;
+      font-family: 'Space Mono', monospace;
+      font-size: 0.75rem; color: var(--accent);
+      border: 1px solid var(--accent); border-radius: 100px;
+      padding: 0.3rem 1rem; margin-bottom: 1.5rem;
+      letter-spacing: 0.1em;
+      animation: fadeUp 0.6s ease both;
+    }
+    h1 {
+      font-size: clamp(2.5rem, 6vw, 4.5rem);
+      font-weight: 800; line-height: 1.1;
+      margin-bottom: 1.5rem;
+      animation: fadeUp 0.6s 0.15s ease both;
+    }
+    h1 em { font-style: normal; color: var(--accent); }
+    .hero-sub {
+      font-size: 1.1rem; color: var(--muted); max-width: 560px;
+      margin: 0 auto 2.5rem;
+      animation: fadeUp 0.6s 0.3s ease both;
+    }
+    .btn-group { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
+      animation: fadeUp 0.6s 0.45s ease both; }
+    .btn {
+      padding: 0.85rem 2rem; border-radius: 8px;
+      font-family: 'Syne', sans-serif; font-size: 0.95rem; font-weight: 700;
+      text-decoration: none; cursor: pointer; transition: all 0.2s;
+      display: inline-block;
+    }
+    .btn-primary {
+      background: var(--accent); color: #0a0e1a;
+    }
+    .btn-primary:hover { background: #00bfdf; transform: translateY(-2px); box-shadow: 0 8px 30px rgba(0,212,255,0.3); }
+    .btn-outline {
+      background: transparent; color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+    /* SECTIONS COMMON */
+    section { padding: 5rem 2rem; }
+    .container { max-width: 1100px; margin: 0 auto; }
+    .section-label {
+      font-family: 'Space Mono', monospace; font-size: 0.75rem;
+      color: var(--accent); letter-spacing: 0.15em; text-transform: uppercase;
+      margin-bottom: 0.75rem;
+    }
+    .section-title {
+      font-size: clamp(1.8rem, 4vw, 2.8rem); font-weight: 800;
+      margin-bottom: 1rem; line-height: 1.2;
+    }
+    .section-sub { color: var(--muted); font-size: 1rem; max-width: 500px; margin-bottom: 3rem; }
+
+    /* CURSOS */
+    #cursos { background: var(--surface); }
+    .courses-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 1.5rem;
+    }
+    .course-card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 12px; padding: 1.75rem;
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+    .course-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--accent);
+      box-shadow: 0 12px 40px rgba(0,212,255,0.1);
+    }
+    .course-icon {
+      width: 48px; height: 48px; border-radius: 10px;
+      background: linear-gradient(135deg, var(--accent2), var(--accent));
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.4rem; margin-bottom: 1rem;
+    }
+    .course-tag {
+      font-family: 'Space Mono', monospace; font-size: 0.7rem;
+      color: var(--accent); background: rgba(0,212,255,0.08);
+      padding: 0.2rem 0.6rem; border-radius: 4px;
+      display: inline-block; margin-bottom: 0.75rem;
+    }
+    .course-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+    .course-card p { color: var(--muted); font-size: 0.9rem; line-height: 1.6; margin-bottom: 1rem; }
+    .course-meta { display: flex; gap: 1rem; font-size: 0.8rem; color: var(--muted); }
+
+    /* RECURSOS */
+    #recursos { background: var(--bg); }
+    .recursos-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.25rem;
+    }
+    .recurso-item {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.5rem;
+      display: flex; gap: 1rem; align-items: flex-start;
+      transition: border-color 0.2s;
+    }
+    .recurso-item:hover { border-color: var(--accent2); }
+    .recurso-ico { font-size: 1.5rem; flex-shrink: 0; }
+    .recurso-item h4 { font-size: 0.95rem; font-weight: 700; margin-bottom: 0.3rem; }
+    .recurso-item p { font-size: 0.85rem; color: var(--muted); }
+
+    /* SOBRE */
+    #sobre { background: var(--surface); }
+    .sobre-inner {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 4rem; align-items: center;
+    }
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 2rem; }
+    .stat-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 10px; padding: 1.25rem; text-align: center;
+    }
+    .stat-num { font-size: 2rem; font-weight: 800; color: var(--accent); display: block; }
+    .stat-lbl { font-size: 0.8rem; color: var(--muted); margin-top: 0.25rem; }
+    .sobre-text p { color: var(--muted); line-height: 1.8; margin-bottom: 1rem; }
+
+    /* CONTACTO */
+    #contacto { background: var(--bg); }
+    .contact-box {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 3rem;
+      max-width: 600px; margin: 0 auto;
+    }
+    .contact-item {
+      display: flex; align-items: center; gap: 1rem;
+      padding: 1rem 0; border-bottom: 1px solid var(--border);
+    }
+    .contact-item:last-child { border-bottom: none; }
+    .contact-ico {
+      width: 40px; height: 40px; border-radius: 8px;
+      background: rgba(0,212,255,0.1); border: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: center; font-size: 1.1rem;
+      flex-shrink: 0;
+    }
+    .contact-item h4 { font-size: 0.85rem; color: var(--muted); margin-bottom: 0.2rem; }
+    .contact-item p { font-size: 0.95rem; font-weight: 600; }
+
+    /* FOOTER */
+    footer {
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 2rem;
+      text-align: center;
+    }
+    footer .logo { margin-bottom: 0.5rem; display: block; }
+    footer p { color: var(--muted); font-size: 0.85rem; }
+
+    /* ANIMATIONS */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(20px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav ul { display: none; }
+      .sobre-inner { grid-template-columns: 1fr; gap: 2rem; }
+      .stats-grid { grid-template-columns: 1fr 1fr; }
+      .contact-box { padding: 1.75rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV -->
+  <nav>
+    <div class="logo">Tech<span>Zone</span> Academy</div>
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#cursos">Cursos</a></li>
+      <li><a href="#recursos">Recursos</a></li>
+      <li><a href="#sobre">Sobre</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section id="inicio">
+    <div class="grid-bg"></div>
+    <div class="glow"></div>
+    <div class="hero-content">
+      <span class="tag">// Plataforma educativa de tecnología</span>
+      <h1>Aprende a programar.<br>Construye tu <em>futuro digital.</em></h1>
+      <p class="hero-sub">TechZone Academy ofrece cursos de programación y tecnología para estudiantes de secundaria y universidad. Aprende a tu ritmo, desde cualquier lugar.</p>
+      <div class="btn-group">
+        <a href="#cursos" class="btn btn-primary">Ver cursos</a>
+        <a href="#sobre" class="btn btn-outline">Conoce más</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- CURSOS -->
+  <section id="cursos">
+    <div class="container">
+      <div class="section-label">// Catálogo</div>
+      <h2 class="section-title">Nuestros Cursos</h2>
+      <p class="section-sub">Desde los fundamentos hasta desarrollo web completo. Elige el camino que se ajuste a tus metas.</p>
+      <div class="courses-grid">
+        <div class="course-card">
+          <div class="course-icon">🌐</div>
+          <span class="course-tag">Principiante</span>
+          <h3>Introducción a HTML y CSS</h3>
+          <p>Aprende a crear páginas web desde cero usando los lenguajes base de la web moderna.</p>
+          <div class="course-meta"><span>⏱ 20 horas</span><span>📚 12 lecciones</span></div>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">⚡</div>
+          <span class="course-tag">Intermedio</span>
+          <h3>JavaScript Esencial</h3>
+          <p>Domina el lenguaje de programación más usado en la web y añade interactividad a tus proyectos.</p>
+          <div class="course-meta"><span>⏱ 35 horas</span><span>📚 20 lecciones</span></div>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🐍</div>
+          <span class="course-tag">Principiante</span>
+          <h3>Python para Principiantes</h3>
+          <p>Uno de los lenguajes más demandados del mundo. Ideal para automatización, datos e inteligencia artificial.</p>
+          <div class="course-meta"><span>⏱ 28 horas</span><span>📚 16 lecciones</span></div>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🗄️</div>
+          <span class="course-tag">Intermedio</span>
+          <h3>Bases de Datos con SQL</h3>
+          <p>Aprende a diseñar y consultar bases de datos relacionales usadas en aplicaciones reales.</p>
+          <div class="course-meta"><span>⏱ 22 horas</span><span>📚 14 lecciones</span></div>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">📱</div>
+          <span class="course-tag">Avanzado</span>
+          <h3>Desarrollo Web Full Stack</h3>
+          <p>Combina frontend y backend para crear aplicaciones web completas y funcionales.</p>
+          <div class="course-meta"><span>⏱ 60 horas</span><span>📚 35 lecciones</span></div>
+        </div>
+        <div class="course-card">
+          <div class="course-icon">🔒</div>
+          <span class="course-tag">Intermedio</span>
+          <h3>Ciberseguridad Básica</h3>
+          <p>Entiende los fundamentos de la seguridad digital y cómo proteger sistemas y datos.</p>
+          <div class="course-meta"><span>⏱ 18 horas</span><span>📚 10 lecciones</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RECURSOS -->
+  <section id="recursos">
+    <div class="container">
+      <div class="section-label">// Herramientas</div>
+      <h2 class="section-title">Recursos Educativos</h2>
+      <p class="section-sub">Todo lo que necesitas para aprender de forma organizada y efectiva.</p>
+      <div class="recursos-grid">
+        <div class="recurso-item">
+          <span class="recurso-ico">📄</span>
+          <div>
+            <h4>Guías en PDF</h4>
+            <p>Materiales descargables para estudiar sin conexión a internet.</p>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <span class="recurso-ico">🎥</span>
+          <div>
+            <h4>Videos en línea</h4>
+            <p>Lecciones grabadas que puedes ver a tu propio ritmo.</p>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <span class="recurso-ico">💬</span>
+          <div>
+            <h4>Foro estudiantil</h4>
+            <p>Comunidad donde estudiantes y profesores resuelven dudas.</p>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <span class="recurso-ico">📝</span>
+          <div>
+            <h4>Evaluaciones</h4>
+            <p>Pruebas en línea para medir tu avance en cada módulo.</p>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <span class="recurso-ico">🏆</span>
+          <div>
+            <h4>Certificados</h4>
+            <p>Certificado digital al completar cada curso satisfactoriamente.</p>
+          </div>
+        </div>
+        <div class="recurso-item">
+          <span class="recurso-ico">🛠️</span>
+          <div>
+            <h4>Proyectos prácticos</h4>
+            <p>Ejercicios reales para aplicar lo aprendido en cada lección.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE -->
+  <section id="sobre">
+    <div class="container">
+      <div class="sobre-inner">
+        <div class="sobre-text">
+          <div class="section-label">// Nosotros</div>
+          <h2 class="section-title">Sobre TechZone Academy</h2>
+          <p>Somos una plataforma educativa virtual enfocada en acercar la tecnología y la programación a estudiantes de secundaria y universidad de habla hispana.</p>
+          <p>Nuestro objetivo es ofrecer educación de calidad, accesible y práctica, para que cualquier persona pueda iniciar su carrera en el mundo digital sin importar su ubicación.</p>
+          <a href="#contacto" class="btn btn-primary" style="margin-top:1.5rem; display:inline-block;">Contáctanos</a>
+        </div>
+        <div>
+          <div class="stats-grid">
+            <div class="stat-box"><span class="stat-num">6+</span><span class="stat-lbl">Cursos disponibles</span></div>
+            <div class="stat-box"><span class="stat-num">100%</span><span class="stat-lbl">En línea y gratis</span></div>
+            <div class="stat-box"><span class="stat-num">24/7</span><span class="stat-lbl">Acceso al contenido</span></div>
+            <div class="stat-box"><span class="stat-num">🇩🇴</span><span class="stat-lbl">Hecho en RD</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto">
+    <div class="container">
+      <div class="section-label">// Contacto</div>
+      <h2 class="section-title" style="text-align:center;">Información de Contacto</h2>
+      <p class="section-sub" style="text-align:center; margin: 0 auto 2.5rem;">¿Tienes dudas? Comunícate con nosotros por cualquiera de estos medios.</p>
+      <div class="contact-box">
+        <div class="contact-item">
+          <div class="contact-ico">📧</div>
+          <div><h4>Correo electrónico</h4><p>info@techzoneacademy.edu.do</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">📞</div>
+          <div><h4>Teléfono</h4><p>+1 (809) 555-0123</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">📍</div>
+          <div><h4>Ubicación</h4><p>Santo Domingo, República Dominicana</p></div>
+        </div>
+        <div class="contact-item">
+          <div class="contact-ico">🕐</div>
+          <div><h4>Horario de atención</h4><p>Lunes a viernes, 8:00 AM – 6:00 PM</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <span class="logo">Tech<span style="color:var(--text)">Zone</span> Academy</span>
+    <p>© 2026 TechZone Academy — Proyecto académico. Todos los derechos reservados.</p>
+  </footer>
+
+</body>
+</html>
